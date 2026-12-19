@@ -80,8 +80,8 @@ runs:
         archive="ai-attributions_${os}_${arch}.tar.gz"
         url="https://github.com/andornaut/ai-attributions/releases/download/$INPUT_VERSION"
         mkdir -p "$dir"
-        curl -fsSL --retry 3 --retry-max-time 90 --max-time 30 -o "$dir/$archive" "$url/$archive"
-        curl -fsSL --retry 3 --retry-max-time 90 --max-time 30 -o "$dir/checksums.txt" "$url/checksums.txt"
+        curl -fsSL --retry 3 --retry-all-errors --retry-max-time 90 --max-time 30 -o "$dir/$archive" "$url/$archive"
+        curl -fsSL --retry 3 --retry-all-errors --retry-max-time 90 --max-time 30 -o "$dir/checksums.txt" "$url/checksums.txt"
 
         # dev is a moving tag, so a download that straddles a re-cut would
         # otherwise install a mixed set silently.
