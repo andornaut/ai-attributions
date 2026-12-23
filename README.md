@@ -361,7 +361,7 @@ Native development commands such as `go test ./...`, `golangci-lint run`, and
 `go build ./...` run directly on the host. The existing Make helpers preserve
 those native workflows. `make check` is the isolated automation entry point.
 It uses stock Go, lint, release, Node and ShellCheck images to run
-lint, race-enabled tests, coverage reporting, and release-platform builds against
+lint, a Prettier format check, race-enabled tests, coverage reporting, and release-platform builds against
 a read-only source view with container scratch storage. It exports no artifacts.
 
 ```bash
