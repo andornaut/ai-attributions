@@ -66,28 +66,28 @@ pip install --user git-filter-repo   # or: apt install git-filter-repo
 
 `repo-path` defaults to the current directory; more than one path runs each in turn. A command is optional: with none, `scan` runs. Every flag takes one dash or two.
 
-Command | What it does
---- | ---
-`scan` | Report what would change, without changing it (the default)
-`apply` | Rewrite the history, and push it where `--push` asks
-`backups` | List the pre-rewrite refs saved by earlier runs
-`clean` | Remove the pre-rewrite refs saved by earlier runs
-`restore` | Put the refs saved by one run back
-`version` | Print the version
+| Command   | What it does                                                |
+| --------- | ----------------------------------------------------------- |
+| `scan`    | Report what would change, without changing it (the default) |
+| `apply`   | Rewrite the history, and push it where `--push` asks        |
+| `backups` | List the pre-rewrite refs saved by earlier runs             |
+| `clean`   | Remove the pre-rewrite refs saved by earlier runs           |
+| `restore` | Put the refs saved by one run back                          |
+| `version` | Print the version                                           |
 
 `scan` and `apply` take the flags below, and `apply` adds `--push`. `backups` and `restore` take none of them and `clean` takes `--keep-last` alone, so a flag that means nothing to a command is refused there rather than ignored.
 
-Flag | What it does
---- | ---
-`--agents-files` | also report the agent instruction files the refs in scope carry
-`--base ref` | only the commits the refs in scope add over this ref
-`--current-branch` | only the branch that is checked out
-`--emdashes` | also report emdashes and endashes, and rewrite them
-`--exclude glob` | skip refs matching this glob (repeatable)
-`--exit-code` | exit 1 when anything is found, as `git diff` does
-`--identity identity` | identity for agent-authored commits, or `none` to leave them alone (default: the repository's `user.name` and `user.email`)
-`--quiet` | print nothing unless a repository found something
-`--verbose` | list every commit, ref and file behind the counts, rather than the counts alone
+| Flag                  | What it does                                                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `--agents-files`      | also report the agent instruction files the refs in scope carry                                                             |
+| `--base ref`          | only the commits the refs in scope add over this ref                                                                        |
+| `--current-branch`    | only the branch that is checked out                                                                                         |
+| `--emdashes`          | also report emdashes and endashes, and rewrite them                                                                         |
+| `--exclude glob`      | skip refs matching this glob (repeatable)                                                                                   |
+| `--exit-code`         | exit 1 when anything is found, as `git diff` does                                                                           |
+| `--identity identity` | identity for agent-authored commits, or `none` to leave them alone (default: the repository's `user.name` and `user.email`) |
+| `--quiet`             | print nothing unless a repository found something                                                                           |
+| `--verbose`           | list every commit, ref and file behind the counts, rather than the counts alone                                             |
 
 ```bash
 ai-attributions ~/src/example                            # report only
@@ -98,12 +98,12 @@ ai-attributions apply --push ~/src/example               # rewrite every branch 
 
 ### Exit status
 
-Status | Meaning
---- | ---
-0 | nothing found
-1 | something found, with `--exit-code`
-2 | the run could not complete, or was invoked wrongly
-3 | nothing was examined, a fork for instance, with `--exit-code`
+| Status | Meaning                                                       |
+| ------ | ------------------------------------------------------------- |
+| 0      | nothing found                                                 |
+| 1      | something found, with `--exit-code`                           |
+| 2      | the run could not complete, or was invoked wrongly            |
+| 3      | nothing was examined, a fork for instance, with `--exit-code` |
 
 `--exit-code` needs no git identity configured and answers for the refs in scope. On `apply` it tells a run that had to rewrite something from one that had nothing to do.
 
@@ -135,13 +135,13 @@ The subject line is never dropped, blank lines left by a removed trailer block a
 
 `claude`, `anthropic`, `chatgpt`, `openai`, `copilot`, `codeium`, `windsurf`, `aider`, `tabnine` and `codewhisperer` are evidence on their own. `devin`, `jules`, `cursor`, `codex`, `gemini` and `amp` are also human names, so they count only next to a bot account, a vendor domain or a product word.
 
-Value | Verdict
---- | ---
-`Claude <noreply@anthropic.com>` | Dropped: vendor domain
-`google-labs-jules[bot] <jules@users.noreply.github.com>` | Dropped: an ambiguous name next to a product word
-`Devin Smith <devin@example.com>` | Kept: an ambiguous name and nothing else
-`Ada <ada@openai-research.example.com>` | Kept: a vendor name inside someone else's host
-`dependabot[bot] <49699333+dependabot[bot]@…>` | Kept: a bot account that names no agent
+| Value                                                     | Verdict                                           |
+| --------------------------------------------------------- | ------------------------------------------------- |
+| `Claude <noreply@anthropic.com>`                          | Dropped: vendor domain                            |
+| `google-labs-jules[bot] <jules@users.noreply.github.com>` | Dropped: an ambiguous name next to a product word |
+| `Devin Smith <devin@example.com>`                         | Kept: an ambiguous name and nothing else          |
+| `Ada <ada@openai-research.example.com>`                   | Kept: a vendor name inside someone else's host    |
+| `dependabot[bot] <49699333+dependabot[bot]@…>`            | Kept: a bot account that names no agent           |
 
 ## Identities
 
@@ -227,15 +227,15 @@ pass --verbose to list the commits behind these counts
 
 Each word names a different thing to go and do.
 
-Word | Meaning | Status
---- | --- | ---
-`clean` | nothing to do | 0
-`found` | attributions on the refs in scope, or an agent instruction file | 1
-`rewrote` | an `apply` gave a ref a new hash, so this repository's history has changed | 1
-`out of scope` | a finding on a ref the run did not answer for, a remote branch for instance | 0
-`not fetched` | the remote could not be reached, so it answers as of the last fetch | 0
-`skipped` | a fork, whose history is not this repository's to rewrite | 3
-`failed` | the run could not finish, and the error is on stderr | 2
+| Word           | Meaning                                                                     | Status |
+| -------------- | --------------------------------------------------------------------------- | ------ |
+| `clean`        | nothing to do                                                               | 0      |
+| `found`        | attributions on the refs in scope, or an agent instruction file             | 1      |
+| `rewrote`      | an `apply` gave a ref a new hash, so this repository's history has changed  | 1      |
+| `out of scope` | a finding on a ref the run did not answer for, a remote branch for instance | 0      |
+| `not fetched`  | the remote could not be reached, so it answers as of the last fetch         | 0      |
+| `skipped`      | a fork, whose history is not this repository's to rewrite                   | 3      |
+| `failed`       | the run could not finish, and the error is on stderr                        | 2      |
 
 Every status but 2 needs `--exit-code`, and the sweep exits on the worst it saw, whatever order the paths came in. `backups`, `clean` and `restore` have no finding to summarize, so they print under the `=== <path>` heading only.
 
@@ -289,14 +289,14 @@ jobs:
       - uses: andornaut/ai-attributions@v1
 ```
 
-Input | Default | What it is
---- | --- | ---
-`base` | the pull request's base branch, the commit a push started from, or the default branch | the ref the branch is measured against
-`version` | the release the action was cut with | the release to install
-`path` | `.` | the repository to scan, relative to the workspace
-`identity` | whoever pushed, at their GitHub address | the identity the report names for an agent-authored commit
-`emdashes` | `false` | fail the run on the emdashes and endashes in the commit messages it reads
-`agents-files` | `false` | fail the run on the agent instruction files the branch carries
+| Input          | Default                                                                               | What it is                                                                |
+| -------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `base`         | the pull request's base branch, the commit a push started from, or the default branch | the ref the branch is measured against                                    |
+| `version`      | the release the action was cut with                                                   | the release to install                                                    |
+| `path`         | `.`                                                                                   | the repository to scan, relative to the workspace                         |
+| `identity`     | whoever pushed, at their GitHub address                                               | the identity the report names for an agent-authored commit                |
+| `emdashes`     | `false`                                                                               | fail the run on the emdashes and endashes in the commit messages it reads |
+| `agents-files` | `false`                                                                               | fail the run on the agent instruction files the branch carries            |
 
 - `emdashes` and `agents-files` both landed in v1.3.0, and a `version` naming a release older than that ends the step rather than scanning with it. The two are refused for different reasons: an older binary exits 2 on `--agents-files`, which never existed, and accepts `--emdashes` with the meaning it had then, a tidy-up riding along, which would pass a dash-only commit green under an input whose description says it fails. A `version` that is not a release, `dev` for instance, is taken at its word.
 - `v1` follows the newest `v1.x.y`, `@v1.0.0` pins one release, and a sha pins the action's code. `version` defaults to the release its `action.yml` was cut with, so `@v1` moves both halves together; `version: dev` installs the rolling build.
@@ -380,14 +380,14 @@ Use `go test -run TestName ./...` for focused native tests. Linux CI runs the sa
 
 CI runs the tests, `golangci-lint`, and a cross-compile for each release platform. A push to `main` re-cuts the `dev` release; a `vX.Y.Z` tag publishes a release with [GoReleaser](https://goreleaser.com/) and re-points the major tag at it. The release refuses a tag whose `action.yml` names a different version, which is what `make publish` keeps together.
 
-Package | Role
---- | ---
-[`cmd`](./cmd) | the command line, built with [cobra](https://github.com/spf13/cobra): each command declares the flags it takes
-[`internal/cli`](./internal/cli) | does the work a command asks for, and turns a walk of the history into the report
-[`internal/clean`](./internal/clean) | the message and identity tests, as pure functions
-[`internal/gitexec`](./internal/gitexec) | wraps the git commands
-[`internal/rewrite`](./internal/rewrite) | drives `git-filter-repo`
-[`internal/version`](./internal/version) | the one version string: the linker stamps a release build, `go install` recovers it from the module version, and a build from a working tree stays `dev`
-`main.go` | hands cobra the arguments and exits on what comes back
+| Package                                  | Role                                                                                                                                                     |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`cmd`](./cmd)                           | the command line, built with [cobra](https://github.com/spf13/cobra): each command declares the flags it takes                                           |
+| [`internal/cli`](./internal/cli)         | does the work a command asks for, and turns a walk of the history into the report                                                                        |
+| [`internal/clean`](./internal/clean)     | the message and identity tests, as pure functions                                                                                                        |
+| [`internal/gitexec`](./internal/gitexec) | wraps the git commands                                                                                                                                   |
+| [`internal/rewrite`](./internal/rewrite) | drives `git-filter-repo`                                                                                                                                 |
+| [`internal/version`](./internal/version) | the one version string: the linker stamps a release build, `go install` recovers it from the module version, and a build from a working tree stays `dev` |
+| `main.go`                                | hands cobra the arguments and exits on what comes back                                                                                                   |
 
 Every decision is made in Go: the rewrite writes a map of original commit hash to replacement fields, then hands `git-filter-repo` a `--commit-callback` that looks each commit up by `commit.original_id`.

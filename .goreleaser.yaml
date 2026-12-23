@@ -18,7 +18,10 @@ builds:
     # source declares. The dev build in release.yml passes the same pair without
     # the stamp, which is what makes a dev archive report dev.
     flags: [-trimpath]
-    ldflags: ['-s -w -X github.com/andornaut/ai-attributions/internal/version.Version={{.Version}}']
+    ldflags:
+      [
+        "-s -w -X github.com/andornaut/ai-attributions/internal/version.Version={{.Version}}",
+      ]
 
 # One archive, holding the one binary plus the README and the licence for
 # whoever unpacks it.
@@ -36,7 +39,7 @@ archives:
       - README.md
 
 checksum:
-  name_template: 'checksums.txt'
+  name_template: "checksums.txt"
 
 snapshot:
   version_template: "{{ incpatch .Version }}-next"
@@ -45,5 +48,5 @@ changelog:
   sort: asc
   filters:
     exclude:
-      - '^docs:'
-      - '^test:'
+      - "^docs:"
+      - "^test:"
